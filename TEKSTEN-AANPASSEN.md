@@ -1,120 +1,147 @@
-# Teksten aanpassen
+# Teksten en menu aanpassen
 
-De website is geen WordPress-achtig systeem met een tekst-editor. Je past de teksten aan in de bestanden zelf. Dat klinkt technisch, maar voor gewone teksten is het vooral: het juiste bestand openen, de tekst zoeken en vervangen.
+Deze site is statische HTML. Je hebt geen server, database of buildstap nodig: pas een bestand aan, ververs de browser en klaar.
 
-> **Belangrijk:** bewerk altijd de map `aydoner-site` — dat is de map waar de server uit draait. Dus niet de uitgepakte kopie in `aydoner-share`.
+---
 
-## 1. Eerst even veilig
+## Waar staat welke tekst?
 
-Maak voordat je iets aanpast een kopie van de hele map `aydoner-site`. bijvoorbeeld:
-
-```bash
-cp -R aydoner-site aydoner-site-backup
-```
-
-Gaat er iets mis? Zet de backup terug.
-
-## 2. Welk bestand?
-
-| Wat je wilt aanpassen | Bestand |
+| Wat | Bestand |
 |---|---|
-| Homepage ontwerp 1 (Signature) | `public/index.html` |
-| Homepage ontwerp 2 (Fresh) | `public/variant-2.html` |
-| Homepage ontwerp 3 (Clean) | `public/variant-3.html` |
-| Menupagina | `public/menu.html` |
-| Afrekenpagina | `public/checkout.html` |
-| Contactpagina | `public/contact.html` |
-| Privacyverklaring | `public/privacy.html` |
-| Voorwaarden | `public/voorwaarden.html` |
-| Keukendashboard | `public/admin.html` |
-| Menu, prijzen, openingstijden, adres en telefoon | `data/menu.json` |
+| Homepage | `public/index.html` |
+| Menu en prijzen | `public/menu/index.html` |
+| Contact en veelgestelde vragen | `public/contact/index.html` |
+| Privacyverklaring | `public/privacy/index.html` |
+| Voorwaarden | `public/voorwaarden/index.html` |
+| 404-pagina | `public/404.html` |
+| Openingstijden en telefoon (JS) | `public/assets/js/config.js` |
+| Kleuren, letters, afstanden | `public/assets/css/style.css` |
 
-De footer staat in meerdere HTML-bestanden. Pas je de footer aan? Doe dat dan in het bestand van het ontwerp dat jullie kiezen (en eventueel in `menu.html`, `contact.html`, enz.).
+De gedeelde header en footer staan in elk HTML-bestand. Pas je bijvoorbeeld het adres aan? Doe dat dan in de footer van alle pagina's, in de contactpagina en in de JSON-LD bovenin de homepage.
 
-## 3. Een tekst op een pagina aanpassen
+---
 
-1. Open de map `aydoner-site/public`.
-2. Rechtermuisknop op bijvoorbeeld `index.html` → **Openen met** → **TextEdit** of **Visual Studio Code**.  
-   Dubbelklikken opent de pagina in de browser; dat is niet de bedoeling.
-3. Zoek met **Cmd + F** naar een stukje tekst dat je op de site ziet, bijvoorbeeld `Voor het`.
-4. Pas alleen de tekst tussen de tags aan. Laat de tags, aanhalingstekens en `class`-namen staan.
+## Menu aanpassen
 
-Voorbeeld in `index.html`:
+Open `public/menu/index.html`. Elk gerecht is een `<li>`:
 
 ```html
-<h1 class="hero-title">Voor het<br><span class="accent">heerlijkste</span><br>eten.</h1>
+<li class="menu-item" data-menu-item data-search="kip doner broodje populair">
+  <div class="menu-item__head">
+    <h3 class="menu-item__name">Kip döner <span class="tag tag--populair">Populair</span></h3>
+    <span class="menu-item__price">€ 8,95</span>
+  </div>
+  <p class="menu-item__desc">Verse kipdöner, sla, tomaat, ui en knoflooksaus.</p>
+</li>
 ```
 
-Wil je daar “Het lekkerste eten van Hoofddorp” van maken? Dan wordt het bijvoorbeeld:
+- **Naam:** tussen `<h3>` en de tag.
+- **Prijs:** tussen `<span class="menu-item__price">` en `</span>`.
+- **Omschrijving:** tussen `<p class="menu-item__desc">` en `</p>`.
+- **Zoeken:** `data-search` moet de naam, omschrijving en tags bevatten, zonder hoofdletters of accenten. Anders vindt de zoeker het gerecht niet.
+- **Tag:** `<span class="tag tag--vega">Vega</span>` of `tag--pittig`, `tag--populair`. Laat de tag weg als hij niet nodig is.
+- **Nieuw gerecht:** kopieer een bestaand `<li>`-blok en pas alles aan.
+- **Gerecht weg:** verwijder het hele `<li>`-blok.
+
+Werk ook het aantal gerechten bij:
+
+- in de menukop staat “33 gerechten”;
+- de zoeker telt zelf, maar de vaste tekst moet kloppen.
+
+### Categorieën
+
+Elke categorie is een `<section class="menu-section" id="...">` met een `<h2>`. De knoppenbalk bovenaan linkt naar die id's. Voeg je een categorie toe, maak dan ook een link:
 
 ```html
-<h1 class="hero-title">Het lekkerste<br><span class="accent">eten</span><br>van Hoofddorp.</h1>
+<a href="#nieuwe-categorie" data-menu-nav>Nieuwe categorie</a>
 ```
 
-De `<br>` is een regelafbreking. De `<span class="accent">` maakt een woord rood. Die mag je laten staan.
+---
 
-5. Sla op met **Cmd + S**.
-6. Ververs de website in je browser met **Cmd + Shift + R**.
+## Openingstijden
 
-## 4. Menu, prijzen en openingstijden
+Er zijn twee plekken nodig:
 
-Open `data/menu.json` in TextEdit of VS Code. Dit is geen HTML maar JSON. Elk product ziet er zo uit:
+1. **`public/assets/js/config.js`** — voor “Nu open” en “opent om …”.
+2. **De zichtbare HTML** — footer, homepage en contactpagina.
 
-```json
-{
-  "id": "broodje-kip-doner",
-  "name": "Broodje Kip Döner",
-  "desc": "Zacht broodje met kipdöner, sla, tomaat, ui en saus.",
-  "price": 895
+De indeling is:
+
+```js
+hours: {
+  0: ["12:00", "20:30"], // zondag
+  1: ["10:00", "20:30"], // maandag
+  2: ["10:00", "20:30"],
+  3: ["10:00", "20:30"],
+  4: ["10:00", "20:30"],
+  5: ["10:00", "20:30"],
+  6: ["10:00", "20:30"]  // zaterdag
 }
 ```
 
-- `name` is de naam op de menukaart.
-- `desc` is de korte omschrijving.
-- `price` is de prijs in **centen**: `895` = € 8,95.
-- Laat komma's, aanhalingstekens en accolades staan.
+Gebruik vier cijfers en een dubbele punt. De site rekent in de tijdzone `Europe/Amsterdam`, ook als de bezoeker in het buitenland zit.
 
-Controleer daarna of het bestand nog geldig is:
+---
 
-```bash
-python3 -m json.tool data/menu.json
+## Telefoonnummer en adres
+
+Het telefoonnummer staat:
+
+- in `config.js` als `phone` en `phoneHref`;
+- in de topbar, footer, contactpagina en JSON-LD;
+- in `tel:`-links door de hele site.
+
+Het adres staat in de footer, op de contactpagina, in de homepage-JSON-LD en in de route-links. Als het adres wijzigt, moeten al die plekken mee.
+
+---
+
+## Foto's vervangen
+
+- **Zaak:** `public/assets/img/shop-600.jpg` en `shop-600.webp` (600 px breed, 4:3). Er is ook een 400 px-versie voor mobiel.
+- **Eigenaar:** `public/assets/img/shop-owner.jpg` en `.webp` (staand).
+- **Social image:** `public/assets/img/og-image.jpg` (1200×630).
+- **Logo:** `public/assets/img/logo-mark-red.png` en `public/assets/img/logo-mark-cream.png`.
+
+Houd de bestandsnamen gelijk, dan hoef je geen HTML aan te passen. Comprimeer foto's naar WebP (kwaliteit 80) en houd een JPEG-fallback voor oudere browsers.
+
+---
+
+## SEO
+
+Elke pagina heeft een `<title>`, meta description en canonical. Pas je de titel aan? Houd hem onder ~60 tekens en zet de belangrijkste zoekterm vooraan, bijvoorbeeld:
+
+```html
+<title>Döner Hoofddorp | AY Döner & Kebab</title>
 ```
 
-Krijg je geen foutmelding? Dan is het goed. **Herstart daarna de server** (zie stap 6), anders blijft de oude menukaart in het geheugen staan.
+De homepage bevat JSON-LD met het restaurant, adres, openingstijden en menu. Wijzig je openingstijden of adres? Werk dan ook de JSON-LD bij, anders ziet Google verouderde informatie.
 
-De openingstijden staan op twee plekken:
+Na een wijziging:
 
-- In `data/menu.json` onder `shop.week`: dit bepaalt de online openingstijden en de ophaaltijden.
-- In de zichtbare tabellen op de homepages, contactpagina en in de footer: zoek in de HTML-bestanden naar bijvoorbeeld `10:00` en pas die regels ook aan.
+1. werk `lastmod` in `public/sitemap.xml` bij;
+2. test de pagina lokaal;
+3. deploy;
+4. vraag Google Search Console om opnieuw te indexeren.
 
-Het adres en telefoonnummer staan in `data/menu.json` onder `shop`. Een deel van de site vult die automatisch in. De vaste teksten in de topbar en footer kun je met de zoekfunctie vinden en aanpassen.
+---
 
-## 5. Veelgemaakte fouten
+## Publiceren
 
-- **Niet** de CSS (`style.css`) of JavaScript-bestanden aanpassen voor gewone teksten.
-- Geen `<` of `>` weghalen.
-- Een `&` in HTML schrijf je als `&amp;`.
-- Geen `class="..."`, `id="..."` of `href="..."` veranderen als je alleen tekst wilt aanpassen.
-- Na het aanpassen van `menu.json` de server herstarten.
-- Bewerk de map `aydoner-site`, niet de uitgepakte zip.
+1. Controleer lokaal via `cd public && python3 -m http.server 8000`.
+2. Sleep de map `public/` naar Netlify, of push naar Git als de repository gekoppeld is.
+3. Netlify gebruikt `public/` als publish-directory en leest `_headers`, `_redirects` en `netlify.toml`.
 
-## 6. Server opnieuw starten
+Er is geen `npm install`, geen build en geen server.
 
-Als de server al draait: stop hem met **Ctrl + C** in de terminal en start opnieuw:
+---
 
-```bash
-cd aydoner-site
-python3 server.py
+## Bestelpartner toevoegen
+
+De site heeft geen eigen betalingen. Wil de zaak later online laten bestellen, gebruik dan een hosted partner zoals Sitedish. Zet de bestel-URL in `public/assets/js/config.js`:
+
+```js
+orderUrl: "https://www.sitedish.nl/jouw-zaak",
+orderProvider: "Sitedish"
 ```
 
-Daarna is de site weer bereikbaar op `http://localhost:8000`. Staat de tijdelijke demo-link aan? Die blijft werken zolang de tunnel en de server draaien.
-
-## 7. Hulp nodig?
-
-Wil je liever dat ik het aanpas? Stuur dan:
-
-- de huidige tekst;
-- de nieuwe tekst;
-- op welke pagina of welk ontwerp het staat.
-
-Dan pas ik het voor je aan. Als je wilt, kan ik later ook een eenvoudige tekstbeheerder maken, zodat je teksten in een formulier kunt aanpassen zonder bestanden te openen.
+Alle knoppen met `data-order-cta` wijzigen dan automatisch naar “Bestel online”. Zie README.md voor de afweging en tarieven.

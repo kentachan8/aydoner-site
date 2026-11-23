@@ -1,28 +1,37 @@
 AY DÖNER & KEBAB — WEBSITE
 
-Dit pakket bevat de complete website met demo-betaalflow, keukendashboard en de drie ontwerpen.
+Snel bekijken:
 
-SNEL BEKIJKEN
-1. Zorg dat Python 3.11 of nieuwer geïnstalleerd is.
-2. Open Terminal in deze map.
-3. Start de server:
-   python3 server.py
-   (op Windows: python server.py)
-4. Open in je browser:
-   http://localhost:8000
+1. Open een terminal in deze map.
+2. Start een lokale webserver:
 
-Het admin-wachtwoord verschijnt bij de eerste start in de terminal. Ga daarna naar:
-   http://localhost:8000/admin
+   cd public
+   python3 -m http.server 8000
 
-De drie ontwerpen:
-   http://localhost:8000/            → Signature
-   http://localhost:8000/variant-2   → Fresh
-   http://localhost:8000/variant-3   → Clean
+3. Open in je browser:
 
-BELANGRIJK
-- Zonder Mollie-sleutel staat de site in demo-modus. Betalingen worden dan nagebootst; er wordt niets afgeschreven.
-- Voor echte betalingen zijn een Mollie-account, een API-sleutel en HTTPS-hosting nodig.
-- Lees README.md voor de volledige uitleg, het aanpassen van het menu en het live zetten.
-- De PDF in deze map is een visueel voorstel om te bekijken of door te sturen.
+   http://localhost:8000/
+
+Pagina's:
+
+   /            → homepage
+   /menu/       → volledig menu
+   /contact/    → adres, telefoon en openingstijden
+   /privacy/    → privacyverklaring
+   /voorwaarden/→ voorwaarden
+
+Publiceren:
+
+   De map public/ is de complete website.
+   Sleep hem naar Netlify of koppel de repository met publish directory "public".
+   Er is geen buildstap en geen server nodig.
+
+Belangrijk:
+
+   - Er is geen online betaling en geen winkelmandje. Bestellen gaat aan de counter.
+   - Het admin-dashboard en de server zijn verwijderd.
+   - De twee niet-gekozen ontwerpen staan in de map maybe/.
+   - Lees README.md voor menu, openingstijden, SEO en de optionele bestelpartner.
+   - Lees TEKSTEN-AANPASSEN.md als je zelf teksten wilt wijzigen.
 
 Vragen? Bel AY Döner & Kebab: 023 750 2793.
