@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afrekenen — AY Döner &amp; Kebab Hoofddorp</title>
+  <meta name="description" content="Rond je bestelling af: kies je ophaaltijd, vul je gegevens in en betaal veilig met iDEAL of creditcard.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#dc0411">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
+  <link rel="preload" href="/assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <script src="/js/shop.js" defer></script>
+  <script src="/js/checkout.js" defer></script>
+</head>
+<body class="checkout-page">
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="checkout-header">
+    <div class="checkout-header__inner">
+      <a class="logo" href="/" aria-label="AY Döner en Kebab — naar de homepage">
+        <img class="logo__mark" src="/assets/img/logo-mark-red.png" alt="" width="32" height="38">
+        <span class="logo__text">
+          <span class="logo__name">AY Döner</span>
+          <span class="logo__sub">&amp; Kebab · Hoofddorp</span>
+        </span>
+      </a>
+      <div class="checkout-steps" aria-label="Voortgang">
+        <span class="is-done"><i>✓</i><span class="step-label">Mandje</span></span>
+        <span class="is-active"><i>2</i><span class="step-label">Gegevens</span></span>
+        <span><i>3</i><span class="step-label">Betalen</span></span>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="/menu">Terug naar menu</a>
+    </div>
+  </header>
+
+  <main class="checkout-shell" id="main">
+    <div class="checkout-title">
+      <p class="eyebrow">Afrekenen</p>
+      <h1>Bijna klaar.</h1>
+      <p>Kies wanneer je komt, laat je gegevens achter en betaal veilig online.</p>
+    </div>
+
+    <noscript>
+      <div class="form-alert is-visible" style="margin-bottom:18px">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg>
+        <span>Zet JavaScript aan om online te bestellen. Je kunt ook bellen naar <a href="tel:+31237502793">023 750 2793</a>.</span>
+      </div>
+    </noscript>
+
+    <div class="empty-state" id="checkout-empty" hidden>
+      <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bag"></use></svg>
+      <h2>Je mandje is leeg</h2>
+      <p>Kies eerst iets lekkers uit het menu. Daarna kun je hier je ophaaltijd en gegevens invullen.</p>
+      <a class="btn btn--red" href="/menu">Naar het menu <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg></a>
+    </div>
+
+    <div class="checkout-layout" id="checkout-content">
+      <form class="checkout-form" id="checkout-form" novalidate>
+        <div class="form-alert" id="checkout-error" role="alert">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg>
+          <span data-alert-text>Er ging iets mis.</span>
+        </div>
+
+        <div class="demo-note" data-demo-note>
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg>
+          <span><strong>Demo-omgeving:</strong> de betaling wordt nagebootst. Er wordt geen geld afgeschreven.</span>
+        </div>
+
+        <section class="panel" id="pickup-field">
+          <div class="panel__head">
+            <span class="panel__num">1</span>
+            <h2>Wanneer haal je op?</h2>
+            <p>Kies een dag en tijd</p>
+          </div>
+          <div class="day-chips" id="day-chips" aria-label="Kies een ophaaldag"></div>
+          <div class="time-grid" id="time-grid" aria-label="Kies een ophaaltijd"></div>
+          <span class="error-text" id="pickup-error">Kies een ophaaltijd.</span>
+          <input type="hidden" id="pickup-value" name="pickup">
+          <p class="pickup-meta">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-pin"></use></svg>
+            Ophalen bij Genderenplein 18, 2134 DP Hoofddorp
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <span class="panel__num">2</span>
+            <h2>Je gegevens</h2>
+            <p>Voor je bevestiging</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Naam</label>
+              <input class="input" type="text" id="name" name="name" autocomplete="given-name" placeholder="Je voornaam" required>
+              <span class="error-text">Vul je voornaam in.</span>
+            </div>
+            <div class="field">
+              <label for="phone">Telefoonnummer</label>
+              <input class="input" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required>
+              <span class="error-text">Vul een geldig telefoonnummer in.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres <span class="optional">(optioneel)</span></label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="naam@voorbeeld.nl">
+            <span class="error-text">Vul een geldig e-mailadres in.</span>
+            <span class="hint">Je krijgt geen e-mail van ons; we gebruiken het alleen als we je moeten bereiken over je bestelling.</span>
+          </div>
+          <div class="field">
+            <label for="notes">Opmerkingen <span class="optional">(optioneel)</span></label>
+            <textarea class="textarea" id="notes" name="notes" maxlength="500" placeholder="Bijv. zonder ui, extra saus, allergie…"></textarea>
+            <span class="hint">Maximaal 500 tekens. Bij een ernstige allergie adviseren we om eerst te bellen.</span>
+          </div>
+          <div class="field" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+            <label for="company">Bedrijf</label>
+            <input class="input" type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <span class="panel__num">3</span>
+            <h2>Betalen</h2>
+            <p>Veilig via Mollie</p>
+          </div>
+          <div class="pay-methods">
+            <label class="pay-option">
+              <input type="radio" name="payment" value="ideal" checked>
+              <span class="pay-option__radio"></span>
+              <span class="pay-option__text">
+                <strong>iDEAL</strong>
+                <span>Betaal met je eigen bank.</span>
+              </span>
+              <span class="pay-option__logo"><span class="mini-card mini-card--ideal">iDEAL</span></span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="creditcard">
+              <span class="pay-option__radio"></span>
+              <span class="pay-option__text">
+                <strong>Creditcard</strong>
+                <span>Visa of Mastercard.</span>
+              </span>
+              <span class="pay-option__logo">
+                <span class="mini-card mini-card--visa">VISA</span>
+                <span class="mini-card mini-card--mc">MC</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label class="checkbox">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span>Ik ga akkoord met de <a href="/voorwaarden" target="_blank" rel="noopener">voorwaarden</a> en heb de <a href="/privacy" target="_blank" rel="noopener">privacyverklaring</a> gelezen.</span>
+            </label>
+            <span class="error-text">Je moet akkoord gaan met de voorwaarden.</span>
+          </div>
+
+          <p class="secure-note">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"></use></svg>
+            Veilig betalen via Mollie · iDEAL en creditcard
+          </p>
+        </section>
+      </form>
+
+      <aside class="order-summary" aria-label="Overzicht van je bestelling">
+        <div class="order-summary__head">
+          <h2>Jouw bestelling</h2>
+          <span id="summary-count">0 producten</span>
+        </div>
+        <div class="order-summary__items" id="summary-items"></div>
+        <div class="order-summary__totals">
+          <div class="total-row"><span>Subtotaal</span><span id="summary-subtotal">€ 0,00</span></div>
+          <div class="total-row"><span>Ophalen in de zaak</span><span>Gratis</span></div>
+          <div class="total-row total-row--grand"><span>Totaal</span><strong id="summary-total">€ 0,00</strong></div>
+        </div>
+        <div class="order-summary__actions">
+          <button class="btn btn--red btn--block btn--lg" type="submit" form="checkout-form" data-pay-button>
+            <span data-pay-label>Betaal € 0,00</span>
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg>
+          </button>
+          <a class="btn btn--ghost btn--block" href="/menu">Nog iets toevoegen</a>
+          <p class="secure-note" style="color:rgba(247,241,230,.55)">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-shield"></use></svg>
+            Je betaalt nu online. Bij het ophalen hoef je niets meer af te rekenen.
+          </p>
+        </div>
+        <div class="order-summary__pickup" id="summary-pickup">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-clock"></use></svg>
+          <span>Kies hiernaast je ophaaldag en -tijd.</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding:28px 0">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border:0">
+        <span>© <span data-year>2026</span> AY Döner &amp; Kebab · Genderenplein 18, Hoofddorp</span>
+        <div class="footer-bottom__links">
+          <a href="/privacy">Privacy</a>
+          <a href="/voorwaarden">Voorwaarden</a>
+          <a href="tel:+31237502793">023 750 2793</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+AY DÖNER & KEBAB — WEBSITE
+
+Dit pakket bevat de complete website met demo-betaalflow, keukendashboard en de drie ontwerpen.
+
+SNEL BEKIJKEN
+1. Zorg dat Python 3.11 of nieuwer geïnstalleerd is.
+2. Open Terminal in deze map.
+3. Start de server:
+   python3 server.py
+   (op Windows: python server.py)
+4. Open in je browser:
+   http://localhost:8000
+
+Het admin-wachtwoord verschijnt bij de eerste start in de terminal. Ga daarna naar:
+   http://localhost:8000/admin
+
+De drie ontwerpen:
+   http://localhost:8000/            → Signature
+   http://localhost:8000/variant-2   → Fresh
+   http://localhost:8000/variant-3   → Clean
+
+BELANGRIJK
+- Zonder Mollie-sleutel staat de site in demo-modus. Betalingen worden dan nagebootst; er wordt niets afgeschreven.
+- Voor echte betalingen zijn een Mollie-account, een API-sleutel en HTTPS-hosting nodig.
+- Lees README.md voor de volledige uitleg, het aanpassen van het menu en het live zetten.
+- De PDF in deze map is een visueel voorstel om te bekijken of door te sturen.
+
+Vragen? Bel AY Döner & Kebab: 023 750 2793.

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — AY Döner &amp; Kebab Hoofddorp | bestel online</title>
+  <meta name="description" content="Het volledige menu van AY Döner in Hoofddorp: broodjes döner, Turkse pizza, dürüm, döner box, kapsalon, schotels, hotwings en dranken. Bestel vooruit en betaal online.">
+  <meta name="theme-color" content="#dc0411">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menu — AY Döner &amp; Kebab Hoofddorp">
+  <meta property="og:description" content="Bekijk het menu en bestel vooruit. Betalen met iDEAL of creditcard, ophalen op jouw tijd.">
+  <meta property="og:image" content="https://www.aydonerhoofddorp.nl/assets/img/shop.jpg">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
+  <link rel="preload" href="/assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <script src="/js/shop.js" defer></script>
+  <script src="/js/menu.js" defer></script>
+</head>
+<body class="theme-shop">
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <div class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__status">
+        <span class="topbar__dot" data-open-dot></span>
+        <span data-open-status>Ma–za 10:00–20:30 · Zo 12:00–20:30</span>
+      </div>
+      <div class="topbar__meta">
+        <span class="topbar__address">Genderenplein 18 · Hoofddorp</span>
+        <a href="tel:+31237502793" data-shop-phone-link>
+          <svg class="icon icon--sm" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg>
+          <span data-shop-phone>023 750 2793</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" data-nav-open="false">
+    <div class="site-header__inner">
+      <a class="logo" href="/" aria-label="AY Döner en Kebab — naar de homepage">
+        <img class="logo__mark" src="/assets/img/logo-mark-red.png" alt="" width="32" height="42">
+        <span class="logo__text">
+          <span class="logo__name">AY Döner</span>
+          <span class="logo__sub">&amp; Kebab · Hoofddorp</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Hoofdmenu">
+        <a href="/">Home</a>
+        <a href="/menu" class="is-active" aria-current="page">Menu</a>
+        <a href="/bestellen">Bestellen</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-button" type="button" data-cart-open aria-label="Open je mandje">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-bag"></use></svg>
+          <span class="cart-label">Mandje</span>
+          <span class="cart-count" data-cart-count hidden>0</span>
+        </button>
+        <a class="btn btn--red btn--sm header-cta" href="/bestellen">Afrekenen</a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu openen">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="menu-hero">
+      <div class="container menu-hero__inner">
+        <div>
+          <p class="eyebrow">AY Döner · Hoofddorp</p>
+          <h1>Ons menu.</h1>
+          <p>Kies je favorieten, bepaal je ophaaltijd en reken veilig af. Wij zorgen dat het klaarstaat.</p>
+        </div>
+        <div class="menu-hero__aside">
+          <div class="menu-hero__card">
+            <strong><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/icons.svg#i-shield"></use></svg> Vooraf betalen, zonder wachten</strong>
+            <span>Betaal met iDEAL of creditcard. Bij het ophalen hoef je niets meer af te rekenen.</span>
+          </div>
+          <span class="badge badge--green">100% halal</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="menu-toolbar">
+      <div class="container menu-toolbar__inner">
+        <nav class="category-nav" id="category-nav" aria-label="Menucategorieën">
+          <a href="#cat-broodjes">Broodjes</a>
+          <a href="#cat-turkse-pizza">Turkse pizza</a>
+          <a href="#cat-durum">Dürüm</a>
+          <a href="#cat-doner-box">Döner box</a>
+          <a href="#cat-kapsalon">Kapsalon</a>
+          <a href="#cat-schotels">Schotels</a>
+          <a href="#cat-hotwings">Hotwings</a>
+          <a href="#cat-nuggets">Nuggets</a>
+          <a href="#cat-dranken">Dranken</a>
+        </nav>
+        <div class="menu-search">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-search"></use></svg>
+          <label class="sr-only" for="menu-search">Zoek in het menu</label>
+          <input type="search" id="menu-search" placeholder="Zoek in het menu…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-main">
+      <div class="container">
+        <noscript>
+          <div class="menu-bottom" style="margin-top:0;margin-bottom:20px">
+            <p>Zet JavaScript aan om het menu te bekijken en online te bestellen. Je kunt ons ook bellen op <a href="tel:+31237502793">023 750 2793</a>.</p>
+          </div>
+        </noscript>
+        <div id="menu-main">
+          <div class="menu-loading" data-menu-loading>Menu wordt geladen…</div>
+        </div>
+        <div class="menu-empty" id="menu-empty">
+          <strong>Niets gevonden.</strong>
+          Probeer een andere zoekterm of bekijk het volledige menu.
+        </div>
+        <div class="menu-bottom" data-menu-error hidden>
+          <p>Het menu kon niet worden geladen. Herlaad de pagina of bel ons op <a href="tel:+31237502793" data-shop-phone-link><span data-shop-phone>023 750 2793</span></a>.</p>
+        </div>
+        <div class="menu-bottom">
+          <p><strong>Allergieën of speciale wensen?</strong> Zet ze in het opmerkingenveld bij het afrekenen. Bij een ernstige allergie adviseren we om eerst even te bellen, omdat we kruisbesmetting in de keuken niet kunnen uitsluiten. Prijzen zijn inclusief btw.</p>
+          <a class="btn btn--dark btn--sm" href="tel:+31237502793" data-shop-phone-link><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg> <span data-shop-phone>023 750 2793</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="mobile-cart" data-mobile-cart>
+    <div class="mobile-cart__info">
+      <span data-mobile-count>0 items</span>
+      <strong data-mobile-total>€ 0,00</strong>
+    </div>
+    <a class="btn btn--red btn--sm" href="/bestellen">Afrekenen <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"></use></svg></a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" aria-label="AY Döner en Kebab — naar de homepage">
+            <img class="logo__mark" src="/assets/img/logo-mark-cream.png" alt="" width="32" height="42">
+            <span class="logo__text">
+              <span class="logo__name">AY Döner</span>
+              <span class="logo__sub">&amp; Kebab · Hoofddorp</span>
+            </span>
+          </a>
+          <p>Het heerlijkste eten van Hoofddorp. Döner, Turkse pizza en dürüm — 100% halal, met zorg bereid.</p>
+          <div class="pay-badges" aria-label="Betaalmethoden">
+            <span class="pay-badge pay-badge--ideal">iDEAL</span>
+            <span class="pay-badge">Visa</span>
+            <span class="pay-badge">Mastercard</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="/menu#cat-broodjes">Broodjes</a></li>
+            <li><a href="/menu#cat-turkse-pizza">Turkse pizza</a></li>
+            <li><a href="/menu#cat-durum">Dürüm wraps</a></li>
+            <li><a href="/menu#cat-kapsalon">Kapsalon</a></li>
+            <li><a href="/menu#cat-schotels">Schotels</a></li>
+            <li><a href="/menu#cat-dranken">Dranken</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-col--hours">
+          <h4>Openingstijden</h4>
+          <div class="footer-hours" data-footer-hours>
+            <div><span>Ma – za</span><strong>10:00 – 20:30</strong></div>
+            <div><span>Zondag</span><strong>12:00 – 20:30</strong></div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Bezoek</h4>
+          <ul>
+            <li data-shop-address>Genderenplein 18<br>2134 DP Hoofddorp</li>
+            <li><a href="tel:+31237502793" data-shop-phone-link><span data-shop-phone>023 750 2793</span></a></li>
+            <li><a href="https://goo.gl/maps/49WUt84tuwn4BjyD6" data-maps-link target="_blank" rel="noopener">Bekijk op Google Maps</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> AY Döner &amp; Kebab. Alle rechten voorbehouden.</span>
+        <div class="footer-bottom__links">
+          <a href="/privacy">Privacy</a>
+          <a href="/voorwaarden">Voorwaarden</a>
+          <a href="/">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" data-cart-overlay></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="cart-title">Jouw mandje</h2>
+      <button class="drawer-close" type="button" data-cart-close aria-label="Sluit mandje">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="drawer-body" data-cart-body></div>
+    <div class="drawer-foot" data-cart-foot></div>
+  </aside>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

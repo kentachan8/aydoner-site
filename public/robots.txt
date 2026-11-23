@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /bestellen
+Disallow: /checkout
+Disallow: /bedankt
+Disallow: /betaal-demo
+
+Sitemap: https://www.aydonerhoofddorp.nl/sitemap.xml

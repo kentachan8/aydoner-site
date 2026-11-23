@@ -1,0 +1,9 @@
+.env
+data/aydoner.db
+data/aydoner.db-shm
+data/aydoner.db-wal
+__pycache__/
+*.pyc
+*.rtfd/
+.DS_Store
+*.log

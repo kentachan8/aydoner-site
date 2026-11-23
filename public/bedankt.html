@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Je bestelling — AY Döner &amp; Kebab Hoofddorp</title>
+  <meta name="description" content="Bekijk de status van je bestelling bij AY Döner in Hoofddorp.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#dc0411">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png">
+  <link rel="preload" href="/assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css?v=3">
+  <script src="/js/shop.js" defer></script>
+  <script src="/js/status.js" defer></script>
+</head>
+<body class="status-page">
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="checkout-header">
+    <div class="checkout-header__inner">
+      <a class="logo" href="/" aria-label="AY Döner en Kebab — naar de homepage">
+        <img class="logo__mark" src="/assets/img/logo-mark-red.png" alt="" width="32" height="38">
+        <span class="logo__text">
+          <span class="logo__name">AY Döner</span>
+          <span class="logo__sub">&amp; Kebab · Hoofddorp</span>
+        </span>
+      </a>
+      <span class="badge badge--dark">Bestelling</span>
+      <a class="btn btn--ghost btn--sm" href="tel:+31237502793" aria-label="Bel AY Döner op 023 750 2793">
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg>
+        <span class="phone-label">023 750 2793</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="status-shell" id="main">
+    <div class="status-loading" id="status-loading">
+      <div class="spinner"></div>
+      Je bestelling wordt geladen…
+    </div>
+
+    <div class="status-card" id="status-error" hidden>
+      <div class="status-hero">
+        <div class="status-icon status-icon--error">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"></use></svg>
+        </div>
+        <h1>Even niet gelukt.</h1>
+        <p data-error-text>We konden je bestelling niet laden.</p>
+      </div>
+      <div class="status-body">
+        <div class="status-actions">
+          <a class="btn btn--red" href="/menu">Terug naar het menu</a>
+          <a class="btn btn--ghost" href="tel:+31237502793"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg> Bel de zaak</a>
+        </div>
+        <p class="status-note">Gebruik de link uit je bevestiging. Klopt er iets niet? Bel ons op <a href="tel:+31237502793">023 750 2793</a>.</p>
+      </div>
+    </div>
+
+    <article class="status-card" id="status-content" hidden>
+      <div class="status-hero">
+        <div class="status-icon" id="status-icon">
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"></use></svg>
+        </div>
+        <h1 id="status-title">Bestelling betaald</h1>
+        <p id="status-text">Laat je ordernummer zien bij de balie.</p>
+        <span class="status-badge" id="status-badge">Betaald</span>
+        <p class="status-note" id="status-demo" hidden style="margin-top:14px">
+          <strong>Demo-omgeving:</strong> deze betaling is nagebootst. Er is geen geld afgeschreven.
+        </p>
+      </div>
+      <div class="status-body">
+        <div class="pickup-box">
+          <div class="pickup-box__icon">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-clock"></use></svg>
+          </div>
+          <div>
+            <span>Ophalen</span>
+            <strong id="pickup-label">—</strong>
+            <small id="pickup-address">Genderenplein 18, 2134 DP Hoofddorp</small>
+          </div>
+        </div>
+
+        <div class="status-lines" id="status-lines"></div>
+
+        <h2 class="h3" style="font-size:19px;margin:24px 0 6px">Je bestelling</h2>
+        <div id="status-items"></div>
+        <p class="status-note" id="status-notes" hidden></p>
+
+        <div class="status-actions" id="status-actions"></div>
+        <p class="status-note" id="status-note" hidden></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer" style="padding:26px 0">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border:0">
+        <span>© <span data-year>2026</span> AY Döner &amp; Kebab · Genderenplein 18, Hoofddorp</span>
+        <div class="footer-bottom__links">
+          <a href="/menu">Menu</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/voorwaarden">Voorwaarden</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
