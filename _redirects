@@ -1,0 +1,29 @@
+# Netlify redirects — old pages and variant designs.
+/index.html / 301
+/menu.html /menu/ 301
+/contact.html /contact/ 301
+/privacy.html /privacy/ 301
+/voorwaarden.html /voorwaarden/ 301
+/menu /menu/ 301
+/contact /contact/ 301
+/privacy /privacy/ 301
+/voorwaarden /voorwaarden/ 301
+
+# Oude WordPress-pagina.
+/over-ons/ /#over 301
+/over-ons /#over 301
+
+# Removed shop / checkout flow: send visitors to the menu.
+/bestellen /menu/ 301
+/checkout.html /menu/ 301
+/checkout /menu/ 301
+/betaal-demo.html /menu/ 301
+/bedankt.html /menu/ 301
+/admin.html / 301
+/admin / 301
+
+# Old design variants.
+/variant-2.html / 301
+/variant-2 / 301
+/variant-3.html / 301
+/variant-3 / 301
